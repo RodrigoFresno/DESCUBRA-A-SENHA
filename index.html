@@ -927,7 +927,17 @@
           return { rule: 23, msg: "Precisa conter a bandeira dos Países Baixos" };
         if (value.indexOf("🇧🇷") === -1)
           return { rule: 24, msg: "Precisa conter a bandeira do Brasil também, né" };
-        if (!hasAny(CITIES, lower))
+        var lowerNoSpace = lower.replace(/\s+/g, "");
+        var cityOk = hasAny(CITIES, lower);
+        if (!cityOk) {
+          for (var ci = 0; ci < CITIES.length; ci++) {
+            if (lowerNoSpace.indexOf(CITIES[ci].replace(/\s+/g, "")) !== -1) {
+              cityOk = true;
+              break;
+            }
+          }
+        }
+        if (!cityOk)
           return { rule: 25, msg: "Precisa conter uma cidade. Pode ser Ponta Grossa, né" };
         if (value.indexOf("A") === -1 || value.indexOf("E") === -1 ||
             value.indexOf("I") === -1 || value.indexOf("O") === -1 || value.indexOf("U") === -1)
